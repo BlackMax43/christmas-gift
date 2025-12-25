@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>🎁 A Christmas Gift</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+
+  <div class="orbs" aria-hidden="true">
+    <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+  </div>
+
+  <div class="lights" aria-hidden="true">
+    <div class="wire" id="wire"></div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-left">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">A Cozy Christmas Gift</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button class="chip" id="soundToggle" type="button" aria-pressed="true" title="Toggle sound">
+        <span class="chip-ico" aria-hidden="true">🔊</span>
+        <span id="soundLabel">Sound: On</span>
+      </button>
+      <button class="chip" id="magicBtn" type="button" title="Sparkle burst">
+        <span class="chip-ico" aria-hidden="true">✨</span>
+        <span>Magic</span>
+      </button>
+      <button class="chip" id="resetBtn" type="button" title="Reset">
+        <span class="chip-ico" aria-hidden="true">↺</span>
+        <span>Reset</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <header class="title">
+      <h1>🎄 Merry Christmas</h1>
+      <p>
+        Tap the present to unwrap it. Then open the letter to reveal a tiny book of warm, uplifting pages.
+        <span class="subtle">Slow is beautiful.</span>
+      </p>
+    </header>
+
+    <section class="present-wrap" aria-label="Gift present">
+      <button class="present-btn" id="presentBtn" type="button" aria-label="Open the Christmas present">
+        <div class="present" id="present">
+          <div class="present-box"></div>
+
+          <div class="ribbon-v" aria-hidden="true"></div>
+          <div class="ribbon-h" aria-hidden="true"></div>
+          <div class="bow" aria-hidden="true">
+            <span class="loop l"></span>
+            <span class="knot"></span>
+            <span class="loop r"></span>
+            <span class="tail t1"></span>
+            <span class="tail t2"></span>
+          </div>
+
+          <div class="envelope" id="envelope" aria-hidden="true">
+            <div class="env-body"></div>
+            <div class="env-front"></div>
+            <div class="env-bottom"></div>
+            <div class="env-flap"></div>
+            <div class="seal"><span>♥</span></div>
+            <div class="shine" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="hint" id="hint">Tap the present 🎁</div>
+      </button>
+
+      <button class="letter" id="letter" type="button" aria-label="Open the letter">
+        <div class="mini">
+          <b>Open your letter ✨</b>
+          <span>Inside is a small book of cozy messages.</span>
+          <div class="mini-row">
+            <span class="pill">Swipe</span>
+            <span class="pill">Tap</span>
+            <span class="pill">Breathe</span>
+          </div>
+        </div>
+      </button>
+    </section>
+  </main>
+
+  <div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="Christmas message book">
+    <div class="book-shell">
+      <div class="toast" id="toast">Tip: swipe, tap buttons, or press ← →</div>
+
+      <div class="book" id="book">
+        <div class="book-glow" aria-hidden="true"></div>
+        <div class="spine" aria-hidden="true"></div>
+
+        <div class="cover cover-left" aria-hidden="true">
+          <div class="cover-face">
+            <div class="cover-emboss">
+              <h2>Warm Wishes</h2>
+              <p>A little light for your heart</p>
+            </div>
+          </div>
+          <div class="cover-edge" aria-hidden="true"></div>
+        </div>
+
+        <div class="cover cover-right" aria-hidden="true">
+          <div class="cover-face">
+            <div class="cover-emboss">
+              <h2>Merry & Bright</h2>
+              <p>Turn pages gently</p>
+            </div>
+          </div>
+          <div class="cover-edge" aria-hidden="true"></div>
+        </div>
+
+        <!-- spread -->
+        <div class="pages" id="pages">
+          <!-- stacked paper edges (visual depth) -->
+          <div class="paper-stack left" aria-hidden="true"></div>
+          <div class="paper-stack right" aria-hidden="true"></div>
+
+          <div class="page left" id="leftPage">
+            <div class="page-top">
+              <div class="ribbon-mini" aria-hidden="true"></div>
+              <div class="page-number" id="pageNumLeft"></div>
+            </div>
+            <div class="content" id="leftContent"></div>
+          </div>
+
+          <div class="page right" id="rightPage">
+            <div class="page-top">
+              <div class="ribbon-mini" aria-hidden="true"></div>
+              <div class="page-number" id="pageNumRight"></div>
+            </div>
+            <div class="content" id="rightContent"></div>
+          </div>
+
+          <!-- TRUE flipping sheet (single element) -->
+          <div class="flip-page" id="flipPage" aria-hidden="true">
+            <div class="flip-shadow" aria-hidden="true"></div>
+
+            <div class="flip-face front">
+              <div class="flip-paper">
+                <div class="flip-top">
+                  <div class="ribbon-mini" aria-hidden="true"></div>
+                  <div class="page-number" id="flipNumFront"></div>
+                </div>
+                <div class="content" id="flipFront"></div>
+              </div>
+            </div>
+
+            <div class="flip-face back">
+              <div class="flip-paper">
+                <div class="flip-top">
+                  <div class="ribbon-mini" aria-hidden="true"></div>
+                  <div class="page-number" id="flipNumBack"></div>
+                </div>
+                <div class="content" id="flipBack"></div>
+              </div>
+            </div>
+
+            <div class="flip-edge" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn danger" id="closeBook" type="button">Close</button>
+        <button class="btn" id="prevBtn" type="button">← Prev</button>
+        <button class="btn primary" id="nextBtn" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
